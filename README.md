@@ -8,7 +8,9 @@ The existing Army Navy Outdoors top navigation (phone strip, logo, primary nav, 
 
 ### 1. Standalone HTML — no build needed
 
-Open [`mockup.html`](./mockup.html) directly in any browser. Pure HTML + Tailwind CDN + a small amount of vanilla JS. Easiest way to share with someone else — just send them the file.
+Open [`index.html`](./index.html) (or the identical [`mockup.html`](./mockup.html)) directly in any browser. Pure HTML + Tailwind CDN + a small amount of vanilla JS. Easiest way to share with someone else — just send them the file.
+
+It's also live on GitHub Pages at **https://ncross9.github.io/filbe-product-mockup/**.
 
 ### 2. React / Vite version
 
