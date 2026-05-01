@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>USMC FILBE Rucksack — Army Navy Outdoors</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['system-ui','-apple-system','sans-serif'] } } } };
+</script>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  .stripe-pattern { background-image: repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 14px); }
+  [data-config] .check-dot { display: none; }
+  [data-config].active .check-dot { display: flex; }
+  [data-config].active { border-color: #1c1917; background: #fafaf9; }
+  [data-config]:not(.active) { border-color: #e7e5e4; }
+  [data-pouches="off"] .pouch-box { background: white; border-color: #d6d3d1; }
+  [data-pouches="on"] .pouch-box { background: #1c1917; border-color: #1c1917; }
+  [data-pouches="off"] .pouch-check { display: none; }
+  [data-pouches="on"] { border-color: #1c1917; background: #fafaf9; border-style: solid; }
+  [data-pouches="off"] { border-color: #d6d3d1; border-style: dashed; }
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] .chev-down { display: none; }
+  details:not([open]) .chev-up { display: none; }
+  .pulse-dot { animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+</style>
+</head>
+<body class="bg-white text-stone-900">
+
+<!-- ─── HEADER (preserved Army Navy Outdoors nav) ─── -->
+<header class="sticky top-0 z-40 bg-white border-b border-stone-200">
+  <!-- Utility strip -->
+  <div class="bg-stone-900 text-stone-100 text-xs">
+    <div class="max-w-screen-xl mx-auto px-4 py-2 flex items-center justify-between">
+      <a href="tel:9047255000" class="flex items-center gap-1.5 hover:text-white">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="font-medium">904.725.5000</span>
+      </a>
+      <div class="hidden sm:flex items-center gap-4 text-stone-300">
+        <span>FREE SHIPPING over $100</span>
+        <span class="text-stone-600">|</span>
+        <span>FREE RETURNS. Buy Safe.</span>
+      </div>
+      <span class="sm:hidden text-stone-300 text-[11px]">Free Ship $100+</span>
+    </div>
+  </div>
+  <!-- Main nav -->
+  <div class="max-w-screen-xl mx-auto px-4 py-3 flex items-center gap-3">
+    <button class="p-1.5 -ml-1.5 lg:hidden" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a href="/" class="flex items-baseline gap-1 mr-2">
+      <span class="font-black text-base sm:text-lg tracking-tight text-stone-900">ARMY NAVY</span>
+      <span class="font-light text-sm sm:text-base tracking-wide text-stone-600">OUTDOORS</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-700 flex-1">
+      <a href="#" class="hover:text-stone-900">Outdoors</a>
+      <a href="#" class="hover:text-stone-900">Tactical</a>
+      <a href="#" class="hover:text-stone-900">Surplus</a>
+      <a href="#" class="hover:text-stone-900">Emergency</a>
+      <a href="#" class="hover:text-stone-900">Apparel</a>
+      <a href="#" class="hover:text-stone-900">Sale</a>
+    </nav>
+    <div class="flex-1 lg:hidden"></div>
+    <button class="p-2 text-stone-700 hover:text-stone-900" aria-label="Search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="p-2 text-stone-700 hover:text-stone-900 hidden sm:inline-flex" aria-label="Account">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <button class="p-2 text-stone-700 hover:text-stone-900 relative" aria-label="Cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="absolute top-0.5 right-0.5 bg-emerald-700 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">2</span>
+    </button>
+  </div>
+  <!-- Breadcrumbs -->
+  <div class="border-t border-stone-100">
+    <div class="max-w-screen-xl mx-auto px-4 py-2 flex items-center gap-1.5 text-[11px] text-stone-500 overflow-x-auto whitespace-nowrap">
+      <a href="#" class="hover:text-stone-800">Home</a>
+      <span>›</span>
+      <a href="#" class="hover:text-stone-800">Outdoors</a>
+      <span>›</span>
+      <a href="#" class="hover:text-stone-800">Emergency Supplies</a>
+      <span>›</span>
+      <a href="#" class="hover:text-stone-800">Bug Out Gear</a>
+      <span>›</span>
+      <span class="text-stone-800 font-medium">FILBE Rucksack</span>
+    </div>
+  </div>
+</header>
+
+<!-- ─── GALLERY ─── -->
+<section class="bg-stone-50 relative">
+  <div id="hero-image" class="aspect-square sm:aspect-[4/3] w-full relative overflow-hidden" style="background: radial-gradient(circle at 30% 30%, #a0816326, #a0816305 60%, #f5f5f4);">
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+      <div class="w-24 h-24 rounded-full flex items-center justify-center mb-3" style="background: #a0816333;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a08163" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <div id="hero-label" class="text-[10px] tracking-[0.2em] font-bold text-stone-600 uppercase">Hero — Front</div>
+      <div id="hero-sub" class="text-[10px] text-stone-500 mt-1">MOLLE detail</div>
+    </div>
+    <div class="absolute inset-0 opacity-[0.04] pointer-events-none stripe-pattern"></div>
+  </div>
+  <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-[11px] font-medium text-stone-700 px-2 py-1 rounded-full">
+    <span id="counter-current">1</span> / <span id="counter-total">5</span>
+  </div>
+  <div class="absolute top-4 left-4 bg-emerald-700 text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded">
+    Certified Surplus
+  </div>
+  <div id="dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5"></div>
+</section>
+
+<!-- ─── BUY BOX ─── -->
+<section class="px-4 py-6 sm:py-8 max-w-screen-xl mx-auto">
+  <div class="text-[11px] tracking-[0.25em] font-bold text-emerald-800 mb-2">USMC ISSUE</div>
+  <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-stone-900 leading-[1.05]">FILBE Main Rucksack</h1>
+  <p class="text-sm text-stone-500 mt-1.5">Family of Improved Load Bearing Equipment</p>
+
+  <div class="flex items-center gap-3 mt-3 text-sm">
+    <div class="flex items-center gap-0.5 text-amber-400">
+      <span>★★★★★</span>
+    </div>
+    <span class="text-stone-600">4.8</span>
+    <a href="#reviews" class="text-stone-500 underline underline-offset-2">412 reviews</a>
+    <span class="text-stone-300">|</span>
+    <span class="text-stone-400 text-xs">SKU 12220</span>
+  </div>
+
+  <div class="mt-5 flex items-baseline gap-3">
+    <span id="price-display" class="text-3xl font-black text-stone-900">$149.95</span>
+    <span class="text-sm text-stone-500 line-through">$219.95</span>
+    <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">SAVE 31%</span>
+  </div>
+  <p id="afterpay" class="text-xs text-stone-500 mt-1">or 4 interest-free payments of $37.49</p>
+
+  <!-- Color -->
+  <div class="mt-7">
+    <div class="flex items-center justify-between mb-2.5">
+      <span class="text-xs font-bold tracking-wider text-stone-700 uppercase">Color</span>
+      <span class="text-sm text-stone-600">Coyote</span>
+    </div>
+    <button class="w-11 h-11 rounded-full ring-2 ring-stone-900 ring-offset-2" style="background: #a08163;" aria-label="Coyote"></button>
+  </div>
+
+  <!-- Configuration -->
+  <div class="mt-7">
+    <div class="flex items-center justify-between mb-2.5">
+      <span class="text-xs font-bold tracking-wider text-stone-700 uppercase">Configuration</span>
+      <a href="#" class="text-xs text-stone-500 underline">What's the difference?</a>
+    </div>
+    <div id="configs" class="grid gap-2"></div>
+  </div>
+
+  <!-- Add-on -->
+  <div class="mt-5">
+    <button id="pouches-btn" data-pouches="off" class="w-full text-left p-3.5 rounded-md border-2 transition-all flex items-center gap-3">
+      <div class="pouch-box w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0">
+        <svg class="pouch-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="flex-1">
+        <div class="text-sm font-bold text-stone-900">Add 2-Pack Sustainment Pouches</div>
+        <div class="text-xs text-stone-500">+1,000 cu in capacity • MOLLE compatible</div>
+      </div>
+      <div class="text-sm font-bold text-stone-700">+$49.95</div>
+    </button>
+  </div>
+
+  <!-- Quantity + Add to cart -->
+  <div class="mt-7 flex items-stretch gap-3">
+    <div class="flex items-center border-2 border-stone-900 rounded-md">
+      <button id="qty-minus" class="px-3 py-3 hover:bg-stone-100" aria-label="Decrease">−</button>
+      <span id="qty-display" class="px-2 font-bold text-stone-900 min-w-[2ch] text-center">1</span>
+      <button id="qty-plus" class="px-3 py-3 hover:bg-stone-100" aria-label="Increase">+</button>
+    </div>
+    <button class="flex-1 bg-stone-900 text-white font-bold tracking-wider uppercase text-sm py-3.5 rounded-md hover:bg-black transition-colors flex items-center justify-center gap-2">
+      Add to Cart — <span id="cart-total">$149.95</span>
+    </button>
+  </div>
+
+  <div class="mt-3 flex items-center justify-between text-sm">
+    <button class="flex items-center gap-1.5 text-stone-700 hover:text-stone-900">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Add to Wishlist
+    </button>
+    <span class="flex items-center gap-1.5 text-emerald-800 font-medium">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 pulse-dot"></span>
+      In Stock — Ships in 1 business day
+    </span>
+  </div>
+
+  <!-- Trust signals -->
+  <div class="mt-6 grid grid-cols-3 gap-3 pt-5 border-t border-stone-200">
+    <div class="flex flex-col items-center text-center gap-1.5">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-stone-700"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <div class="text-[11px] font-bold text-stone-800">Free Shipping</div>
+      <div class="text-[10px] text-stone-500">Orders $100+</div>
+    </div>
+    <div class="flex flex-col items-center text-center gap-1.5">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-stone-700"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      <div class="text-[11px] font-bold text-stone-800">Free Returns</div>
+      <div class="text-[10px] text-stone-500">30 days, buy safe</div>
+    </div>
+    <div class="flex flex-col items-center text-center gap-1.5">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-stone-700"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.4 0 4.58.94 6.18 2.46"/></svg>
+      <div class="text-[11px] font-bold text-stone-800">Lifetime Repairs</div>
+      <div class="text-[10px] text-stone-500">On used surplus</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HERO FEATURE ─── -->
+<section class="bg-stone-900 text-white">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="grid md:grid-cols-2 items-stretch">
+      <div class="relative min-h-[280px] sm:min-h-[400px]" style="background: radial-gradient(circle at 30% 30%, #7c6a4f33, #7c6a4f0a 60%, #1c1917);">
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+          <div class="w-24 h-24 rounded-full flex items-center justify-center mb-3" style="background: #7c6a4f44;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a08163" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="text-[10px] tracking-[0.2em] font-bold text-stone-300 uppercase">Lifestyle — In the field</div>
+        </div>
+        <div class="absolute inset-0 opacity-[0.04] pointer-events-none stripe-pattern"></div>
+      </div>
+      <div class="px-6 py-12 sm:px-12 sm:py-16 flex flex-col justify-center">
+        <div class="text-[11px] tracking-[0.3em] font-bold text-emerald-400 mb-4">CARRY THE LOAD</div>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.05]">Built for the long march.</h2>
+        <p class="text-stone-300 mt-5 leading-relaxed text-sm sm:text-base max-w-md">The FILBE was the standard-issue upgrade to a Marine's load-carry system — engineered to haul 125 lb of combat kit over body armor for days on end. What the Corps issued, we inspect, repair, and pass to you at a fraction of retail.</p>
+        <div class="mt-8 grid grid-cols-3 gap-4 max-w-md">
+          <div><div class="text-2xl sm:text-3xl font-black">81<span class="text-base font-bold text-stone-400">L</span></div><div class="text-[10px] tracking-wider text-stone-400 uppercase mt-1">Volume</div></div>
+          <div><div class="text-2xl sm:text-3xl font-black">125<span class="text-base font-bold text-stone-400">lb</span></div><div class="text-[10px] tracking-wider text-stone-400 uppercase mt-1">Max Load</div></div>
+          <div><div class="text-2xl sm:text-3xl font-black">1000<span class="text-base font-bold text-stone-400">D</span></div><div class="text-[10px] tracking-wider text-stone-400 uppercase mt-1">CORDURA</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TECH CALLOUT 1: CORDURA ─── -->
+<section class="bg-stone-900 text-white">
+  <div class="max-w-screen-xl mx-auto grid md:grid-cols-2 items-stretch">
+    <div class="relative min-h-[260px] md:min-h-[420px]" style="background: radial-gradient(circle at 30% 30%, #5e4f3d33, #5e4f3d0a 60%, #1c1917);">
+      <div class="absolute inset-0 flex items-center justify-center"><div class="text-[10px] tracking-[0.2em] font-bold text-stone-400 uppercase">1000D CORDURA®</div></div>
+      <div class="absolute inset-0 opacity-[0.04] stripe-pattern"></div>
+    </div>
+    <div class="px-6 py-12 sm:px-12 sm:py-16 flex flex-col justify-center">
+      <div class="text-[11px] tracking-[0.3em] font-bold text-amber-300 mb-4">1000D CORDURA®</div>
+      <h3 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.1]">Built for combat loads.</h3>
+      <p class="mt-5 leading-relaxed text-sm sm:text-base max-w-md text-stone-300">Ripstop nylon shell engineered to shrug off abrasion, tearing, and the weight of everything you bolt onto it. The same fabric Marines trusted in-theater.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TECH CALLOUT 2: MOLLE ─── -->
+<section class="bg-stone-100 text-stone-900">
+  <div class="max-w-screen-xl mx-auto grid md:grid-cols-2 items-stretch">
+    <div class="px-6 py-12 sm:px-12 sm:py-16 flex flex-col justify-center md:order-2">
+      <div class="text-[11px] tracking-[0.3em] font-bold text-emerald-800 mb-4">MOLLE INTEGRATION</div>
+      <h3 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.1]">Configure it to mission.</h3>
+      <p class="mt-5 leading-relaxed text-sm sm:text-base max-w-md text-stone-600">Full PALS webbing across the front, sides, and lid. Mount sustainment pouches, IFAKs, hydration, optics — purpose-build the pack to the load you carry.</p>
+    </div>
+    <div class="relative min-h-[260px] md:min-h-[420px] md:order-1" style="background: radial-gradient(circle at 30% 30%, #a0816333, #a081630a 60%, #f5f5f4);">
+      <div class="absolute inset-0 flex items-center justify-center"><div class="text-[10px] tracking-[0.2em] font-bold text-stone-600 uppercase">MOLLE INTEGRATION</div></div>
+      <div class="absolute inset-0 opacity-[0.04] stripe-pattern"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TECH CALLOUT 3: FRAME ─── -->
+<section class="text-white" style="background: #3a4a2a;">
+  <div class="max-w-screen-xl mx-auto grid md:grid-cols-2 items-stretch">
+    <div class="relative min-h-[260px] md:min-h-[420px]" style="background: radial-gradient(circle at 30% 30%, #4f623833, #4f62380a 60%, #3a4a2a);">
+      <div class="absolute inset-0 flex items-center justify-center"><div class="text-[10px] tracking-[0.2em] font-bold text-stone-200 uppercase">INTERNAL FRAME</div></div>
+      <div class="absolute inset-0 opacity-[0.04] stripe-pattern"></div>
+    </div>
+    <div class="px-6 py-12 sm:px-12 sm:py-16 flex flex-col justify-center">
+      <div class="text-[11px] tracking-[0.3em] font-bold text-amber-200 mb-4">INTERNAL FRAME SYSTEM</div>
+      <h3 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.1]">Heavy load. Held close.</h3>
+      <p class="mt-5 leading-relaxed text-sm sm:text-base max-w-md text-stone-200">Hardened plastic frame with adjustable harness and kidney pad transfers weight to the hips. Designed to ride comfortably even with body armor underneath.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BY THE NUMBERS ─── -->
+<section class="bg-white py-14 sm:py-20">
+  <div class="max-w-screen-xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <div class="text-[11px] tracking-[0.3em] font-bold text-emerald-800 mb-2">SPECIFICATIONS</div>
+      <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-stone-900">By the numbers.</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-stone-200">
+      <div class="bg-white p-6 sm:p-8 flex flex-col items-center text-center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-800 mb-4"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <div class="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight">81L</div>
+        <div class="text-[11px] tracking-wider font-bold text-stone-700 uppercase mt-2">Total Volume</div>
+        <div class="text-xs text-stone-500 mt-1">5,000 cu in</div>
+      </div>
+      <div class="bg-white p-6 sm:p-8 flex flex-col items-center text-center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-800 mb-4"><circle cx="12" cy="5" r="3"/><path d="M6.5 21l1.7-9h7.6l1.7 9z"/></svg>
+        <div class="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight">125 lb</div>
+        <div class="text-[11px] tracking-wider font-bold text-stone-700 uppercase mt-2">Max Load</div>
+        <div class="text-xs text-stone-500 mt-1">Combat rated</div>
+      </div>
+      <div class="bg-white p-6 sm:p-8 flex flex-col items-center text-center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-800 mb-4"><path d="M16.5 9.4l-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <div class="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight">9.25 lb</div>
+        <div class="text-[11px] tracking-wider font-bold text-stone-700 uppercase mt-2">Empty Weight</div>
+        <div class="text-xs text-stone-500 mt-1">Frame + harness</div>
+      </div>
+      <div class="bg-white p-6 sm:p-8 flex flex-col items-center text-center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-800 mb-4"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0z"/><path d="M14.5 12.5L12 15"/><path d="M9.5 7.5L7 10"/></svg>
+        <div class="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight">24 × 16</div>
+        <div class="text-[11px] tracking-wider font-bold text-stone-700 uppercase mt-2">Dimensions</div>
+        <div class="text-xs text-stone-500 mt-1">11" D, seam to seam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CERTIFIED ─── -->
+<section class="bg-stone-100 py-14 sm:py-20">
+  <div class="max-w-screen-xl mx-auto px-4">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="md:col-span-1">
+        <div class="text-[11px] tracking-[0.3em] font-bold text-emerald-800 mb-3">CERTIFIED MILITARY SURPLUS</div>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-stone-900 leading-[1.1]">Inspected. Repaired. Guaranteed.</h2>
+      </div>
+      <div class="md:col-span-2 grid sm:grid-cols-3 gap-6">
+        <div>
+          <div class="w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center font-black mb-3">1</div>
+          <h4 class="font-bold text-stone-900 mb-1.5">Sourced from DoD</h4>
+          <p class="text-sm text-stone-600 leading-relaxed">Genuine USMC-issued FILBE — same NSN-tagged components Marines carried in-theater.</p>
+        </div>
+        <div>
+          <div class="w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center font-black mb-3">2</div>
+          <h4 class="font-bold text-stone-900 mb-1.5">Hand inspected</h4>
+          <p class="text-sm text-stone-600 leading-relaxed">Every pack graded by our team. Repairs made in-house with mil-spec materials.</p>
+        </div>
+        <div>
+          <div class="w-10 h-10 rounded-full bg-emerald-700 text-white flex items-center justify-center font-black mb-3">3</div>
+          <h4 class="font-bold text-stone-900 mb-1.5">Lifetime guarantee</h4>
+          <p class="text-sm text-stone-600 leading-relaxed">Any repair we make is backed for the lifetime of the pack under normal use.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DETAILS ─── -->
+<section class="bg-white py-12">
+  <div class="max-w-screen-md mx-auto px-4">
+    <details open class="border-b border-stone-200">
+      <summary class="flex items-center justify-between py-5">
+        <span class="text-base sm:text-lg font-bold text-stone-900 tracking-tight">What's Included</span>
+        <span class="chev-down text-stone-500">▾</span><span class="chev-up text-stone-500">▴</span>
+      </summary>
+      <div class="pb-6 text-sm text-stone-600 leading-relaxed">
+        <ul class="space-y-2.5">
+          <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">✓</span><span>FILBE Main Pack (8465-01-598-7693)</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">✓</span><span>Hip Belt Assembly (8465-01-600-7870)</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">✓</span><span>Shoulder Harness (8465-01-600-7938)</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">✓</span><span>Internal Frame (8465-01-600-7844)</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">✓</span><span>Lower Compression / Sleeping Bag Straps</span></li>
+        </ul>
+        <p class="mt-4 text-xs text-stone-500">Sustainment pouches sold separately or as add-on above.</p>
+      </div>
+    </details>
+    <details class="border-b border-stone-200">
+      <summary class="flex items-center justify-between py-5">
+        <span class="text-base sm:text-lg font-bold text-stone-900 tracking-tight">Dimensions & Capacity</span>
+        <span class="chev-down text-stone-500">▾</span><span class="chev-up text-stone-500">▴</span>
+      </summary>
+      <div class="pb-6 text-sm text-stone-600 leading-relaxed">
+        <dl class="grid grid-cols-2 gap-y-2.5 gap-x-4">
+          <dt class="text-stone-500">Overall</dt><dd>24" H × 16" W × 11" D</dd>
+          <dt class="text-stone-500">Frame</dt><dd>20" H × 15" W</dd>
+          <dt class="text-stone-500">Main compartment</dt><dd>3,400 cu in</dd>
+          <dt class="text-stone-500">Lower compartment</dt><dd>1,600 cu in</dd>
+          <dt class="text-stone-500">Hood pouch</dt><dd>15" H × 13" L × 4" W</dd>
+          <dt class="text-stone-500">Sustainment pouch</dt><dd>500 cu in (each)</dd>
+        </dl>
+      </div>
+    </details>
+    <details class="border-b border-stone-200">
+      <summary class="flex items-center justify-between py-5">
+        <span class="text-base sm:text-lg font-bold text-stone-900 tracking-tight">Materials & Construction</span>
+        <span class="chev-down text-stone-500">▾</span><span class="chev-up text-stone-500">▴</span>
+      </summary>
+      <div class="pb-6 text-sm text-stone-600 leading-relaxed"><p>Main bag: 1000-denier CORDURA® ripstop nylon. Frame: hardened, lightweight reinforced plastic. Reinforced bar tack stitching at all stress points. Heavy-duty YKK-equivalent zippers. Adjustable shoulder harness and waist belt — one size fits most.</p></div>
+    </details>
+    <details class="border-b border-stone-200">
+      <summary class="flex items-center justify-between py-5">
+        <span class="text-base sm:text-lg font-bold text-stone-900 tracking-tight">Condition & Surplus Grading</span>
+        <span class="chev-down text-stone-500">▾</span><span class="chev-up text-stone-500">▴</span>
+      </summary>
+      <div class="pb-6 text-sm text-stone-600 leading-relaxed"><p>Used genuine military issue. Each rucksack is professionally inspected and graded. Light wear consistent with field use. Any repairs are guaranteed for the lifetime of the pack under normal use. The 1606MC Gen2 and 1606 AC frames may ship with professionally repaired hairline fractures — fully load-rated.</p></div>
+    </details>
+    <details class="border-b border-stone-200">
+      <summary class="flex items-center justify-between py-5">
+        <span class="text-base sm:text-lg font-bold text-stone-900 tracking-tight">Shipping & Returns</span>
+        <span class="chev-down text-stone-500">▾</span><span class="chev-up text-stone-500">▴</span>
+      </summary>
+      <div class="pb-6 text-sm text-stone-600 leading-relaxed"><p>Free shipping on orders over $100 (Continental US). Ships within 1 business day. 30-day free returns — buy with confidence.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section id="reviews" class="bg-white py-14 sm:py-20 border-t border-stone-200">
+  <div class="max-w-screen-xl mx-auto px-4">
+    <div class="grid md:grid-cols-3 gap-10">
+      <div>
+        <div class="text-[11px] tracking-[0.3em] font-bold text-emerald-800 mb-2">REVIEWS</div>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-stone-900">What Marines and preppers say.</h2>
+        <div class="flex items-center gap-2 mt-5">
+          <div class="text-5xl font-black text-stone-900">4.8</div>
+          <div>
+            <div class="text-amber-400">★★★★★</div>
+            <div class="text-xs text-stone-500 mt-1">412 verified reviews</div>
+          </div>
+        </div>
+        <button class="mt-6 border-2 border-stone-900 text-stone-900 font-bold uppercase text-xs tracking-wider px-5 py-3 rounded-md hover:bg-stone-900 hover:text-white transition-colors">Write a Review</button>
+      </div>
+      <div class="md:col-span-2 space-y-5">
+        <div class="border-b border-stone-200 pb-5">
+          <div class="flex items-center gap-2 mb-1.5"><span class="text-amber-400 text-xs">★★★★★</span><span class="text-xs font-bold text-stone-900">Mark R.</span><span class="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">✓ Verified</span></div>
+          <h4 class="font-bold text-stone-900 text-sm mb-1">Built like a tank.</h4>
+          <p class="text-sm text-stone-600 leading-relaxed">Carried this loaded out for a 3-day backcountry trip. Hauled 60+ lb without complaint. Frame transfers weight to the hips perfectly.</p>
+        </div>
+        <div class="border-b border-stone-200 pb-5">
+          <div class="flex items-center gap-2 mb-1.5"><span class="text-amber-400 text-xs">★★★★★</span><span class="text-xs font-bold text-stone-900">Jess D.</span><span class="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">✓ Verified</span></div>
+          <h4 class="font-bold text-stone-900 text-sm mb-1">Best surplus buy I've made.</h4>
+          <p class="text-sm text-stone-600 leading-relaxed">Showed up cleaner than expected. The MOLLE webbing means I can run my own loadout. Repairs they did are basically invisible.</p>
+        </div>
+        <div class="pb-5">
+          <div class="flex items-center gap-2 mb-1.5"><span class="text-amber-400 text-xs">★★★★★</span><span class="text-xs font-bold text-stone-900">Cpl. T (Ret.)</span><span class="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">✓ Verified</span></div>
+          <h4 class="font-bold text-stone-900 text-sm mb-1">Same pack I carried in.</h4>
+          <p class="text-sm text-stone-600 leading-relaxed">Issued one of these on deployment. This is the real deal — not a knockoff. Authentic FILBE for a fraction of new retail.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="bg-stone-900 text-stone-400 py-12 pb-32 lg:pb-12">
+  <div class="max-w-screen-xl mx-auto px-4 grid sm:grid-cols-4 gap-8 text-sm">
+    <div>
+      <div class="font-black text-white mb-3">ARMY NAVY OUTDOORS</div>
+      <p class="text-xs leading-relaxed">Genuine military surplus and outdoor gear since 1985. Built to last, priced to move.</p>
+    </div>
+    <div><div class="font-bold text-white mb-3 text-xs tracking-wider uppercase">Shop</div><ul class="space-y-2 text-xs"><li><a href="#" class="hover:text-white">Outdoors</a></li><li><a href="#" class="hover:text-white">Tactical</a></li><li><a href="#" class="hover:text-white">Surplus</a></li></ul></div>
+    <div><div class="font-bold text-white mb-3 text-xs tracking-wider uppercase">Help</div><ul class="space-y-2 text-xs"><li><a href="#" class="hover:text-white">Contact</a></li><li><a href="#" class="hover:text-white">Returns</a></li><li><a href="#" class="hover:text-white">Shipping</a></li></ul></div>
+    <div><div class="font-bold text-white mb-3 text-xs tracking-wider uppercase">Company</div><ul class="space-y-2 text-xs"><li><a href="#" class="hover:text-white">About</a></li><li><a href="#" class="hover:text-white">Blog</a></li><li><a href="#" class="hover:text-white">Careers</a></li></ul></div>
+  </div>
+  <div class="max-w-screen-xl mx-auto px-4 mt-8 pt-6 border-t border-stone-800 text-xs text-stone-500">© 2026 Army Navy Outdoors. Mockup — design inspired by Mizuno running.</div>
+</footer>
+
+<!-- ─── STICKY MOBILE BUY BAR ─── -->
+<div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-stone-200 px-4 py-3 flex items-center gap-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+  <div class="flex-shrink-0">
+    <div class="text-[10px] text-stone-500 leading-none">From</div>
+    <div class="text-base font-black text-stone-900 leading-tight">$129.95</div>
+  </div>
+  <button class="flex-1 bg-stone-900 text-white font-bold tracking-wider uppercase text-sm py-3 rounded-md flex items-center justify-center gap-2">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Add to Cart
+  </button>
+</div>
+
+<script>
+  // Gallery
+  const slides = [
+    { label: "Hero — Front", sub: "MOLLE detail" },
+    { label: "Side Profile", sub: "Compression straps" },
+    { label: "Worn", sub: "On wearer" },
+    { label: "Suspension", sub: "Frame + harness" },
+    { label: "Interior", sub: "Main compartment" },
+  ];
+  let active = 0;
+  const dots = document.getElementById("dots");
+  const counterCurrent = document.getElementById("counter-current");
+  const heroLabel = document.getElementById("hero-label");
+  const heroSub = document.getElementById("hero-sub");
+  function renderDots() {
+    dots.innerHTML = slides.map((_, i) =>
+      `<button data-i="${i}" class="rounded-full transition-all ${i === active ? "bg-stone-900 w-6 h-1.5" : "bg-stone-400 w-1.5 h-1.5"}"></button>`
+    ).join("");
+    counterCurrent.textContent = active + 1;
+    heroLabel.textContent = slides[active].label;
+    heroSub.textContent = slides[active].sub;
+    dots.querySelectorAll("button").forEach(b => b.addEventListener("click", e => {
+      active = +e.currentTarget.dataset.i;
+      renderDots();
+    }));
+  }
+  renderDots();
+
+  // Configuration
+  const configs = [
+    { id: "unassembled", label: "Un-Assembled", price: 129.95, note: "Components shipped separately" },
+    { id: "assembled", label: "Assembled", price: 149.95, note: "Ready to wear out of the box", popular: true },
+    { id: "gen2", label: "Gen2 1606M Frame", price: 159.95, note: "Upgraded reinforced frame, un-assembled" },
+  ];
+  let selectedConfig = "assembled";
+  let pouches = false;
+  let qty = 1;
+
+  const configsEl = document.getElementById("configs");
+  function renderConfigs() {
+    configsEl.innerHTML = configs.map(c => `
+      <button data-config="${c.id}" class="${c.id === selectedConfig ? 'active' : ''} relative text-left p-3.5 rounded-md border-2 transition-all hover:border-stone-400">
+        ${c.popular ? '<span class="absolute -top-2 right-3 bg-emerald-700 text-white text-[9px] font-bold tracking-wider px-1.5 py-0.5 rounded uppercase">Most Popular</span>' : ''}
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-bold text-stone-900 text-sm">${c.label}</div>
+            <div class="text-xs text-stone-500 mt-0.5">${c.note}</div>
+          </div>
+          <div class="text-right"><div class="font-bold text-stone-900">$${c.price.toFixed(2)}</div></div>
+        </div>
+        <div class="check-dot absolute top-2 left-2 w-4 h-4 rounded-full bg-stone-900 items-center justify-center">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </button>
+    `).join("");
+    configsEl.querySelectorAll("[data-config]").forEach(b => b.addEventListener("click", e => {
+      selectedConfig = e.currentTarget.dataset.config;
+      renderConfigs();
+      updatePrice();
+    }));
+  }
+  renderConfigs();
+
+  // Pouches
+  const pouchesBtn = document.getElementById("pouches-btn");
+  pouchesBtn.addEventListener("click", () => {
+    pouches = !pouches;
+    pouchesBtn.dataset.pouches = pouches ? "on" : "off";
+    updatePrice();
+  });
+
+  // Qty
+  document.getElementById("qty-minus").addEventListener("click", () => { qty = Math.max(1, qty - 1); document.getElementById("qty-display").textContent = qty; updatePrice(); });
+  document.getElementById("qty-plus").addEventListener("click", () => { qty++; document.getElementById("qty-display").textContent = qty; updatePrice(); });
+
+  function updatePrice() {
+    const cfg = configs.find(c => c.id === selectedConfig);
+    const total = (cfg.price + (pouches ? 49.95 : 0)) * qty;
+    document.getElementById("price-display").textContent = `$${cfg.price.toFixed(2)}`;
+    document.getElementById("afterpay").textContent = `or 4 interest-free payments of $${(cfg.price / 4).toFixed(2)}`;
+    document.getElementById("cart-total").textContent = `$${total.toFixed(2)}`;
+  }
+</script>
+
+</body>
+</html>
